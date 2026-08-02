@@ -3,21 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mafia Game</title>
-    <link rel="stylesheet" href="style.css" />
     
-    <!-- React and ReactDOM -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- SEO and Meta Tags -->
+    <title>Free Mafia Party Game – Play Werewolf Online</title>
+    <meta name="description" content="Play the classic Mafia / Werewolf party game online for free. Assign roles, run timers, and find out who the werewolf is in this interactive browser game." />
     
-    <!-- Babel for in-browser JSX compilation -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76042405623a442e92fa69347c28d947"}'></script><!-- End Cloudflare Web Analytics -->
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Free Mafia Party Game – Play Werewolf Online" />
+    <meta property="og:description" content="Play the classic Mafia / Werewolf party game online for free. Assign roles, run timers, and find out who the werewolf is in this interactive browser game." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/Werewolf.webp" />
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Mafia Party Game – Play Werewolf Online" />
+    <meta name="twitter:description" content="Play the classic Mafia / Werewolf party game online for free. Assign roles, run timers, and find out who the werewolf is in this interactive browser game." />
+    <meta name="twitter:image" content="/images/Werewolf.webp" />
+    
+    <!-- Google Fonts Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Preload Hero Image -->
+    <link rel="preload" as="image" href="/images/Werewolf.webp" />
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76042405623a442e92fa69347c28d947"}'></script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- A11y Semantic Wrapper -->
+    <main id="root"></main>
     
-    <!-- Our React App -->
-    <script type="text/babel" src="app.js"></script>
+    <!-- Vite Entry Point -->
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

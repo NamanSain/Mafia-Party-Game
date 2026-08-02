@@ -113,7 +113,7 @@ button {
   border-bottom: 1px solid var(--glass-border);
 }
 
-.control-group h3 {
+.control-group h2 {
   font-size: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -470,6 +470,201 @@ button {
     height: 200px;
     font-size: 3.5rem;
   }
+  margin-bottom: 1.5rem;
+}
+.role-desc h4 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+.role-desc p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Reveal Screen */
+.reveal-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  height: 70vh;
+}
+
+.player-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: min(95vw, 450px, calc(60vh * 0.8));
+  aspect-ratio: 4 / 5;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+.flip-card-front::after {
+  content: '?';
+  font-size: 5rem;
+  color: rgba(255,255,255,0.1);
+  position: absolute;
+}
+.flip-card-front p {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.flip-card-back {
+  background: var(--bg-dark);
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+
+.role-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.85;
+}
+
+.role-name-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Timer Screen */
+.timer-screen {
+  text-align: center;
+}
+
+.timer-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 8px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 3rem auto;
+  font-size: 5rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  background: rgba(0,0,0,0.2);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 0 30px rgba(139, 92, 246, 0.2);
+  transition: all 0.3s;
+}
+
+.timer-circle.finished {
+  border-color: var(--secondary);
+  color: var(--secondary);
+  box-shadow: inset 0 0 50px rgba(236, 72, 153, 0.2), 0 0 50px rgba(236, 72, 153, 0.5);
+}
+
+.vote-alert {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--secondary);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn-secondary {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .setup-screen {
+    padding: 1.5rem;
+  }
+  
+  .control-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .roles-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  
+  .timer-circle {
+    width: 200px;
+    height: 200px;
+    font-size: 3.5rem;
+  }
   
   .vote-alert {
     font-size: 2.5rem;
@@ -483,4 +678,11 @@ button {
   .btn-secondary, .btn-primary {
     width: 100%;
   }
+}
+
+.role-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
 }
