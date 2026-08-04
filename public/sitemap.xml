@@ -5,12 +5,13 @@
     <loc>https://mafiagame.cc/</loc>
     <image:image>
       <image:loc>https://mafiagame.cc/images/web_search_image1.png</image:loc>
-      <image:title>Mafia Game Online Logo</image:title>
-      <image:caption>Mafia Game Online Main Gameplay Preview</image:caption>
+      <image:title>Mafia Party game</image:title>
+      <image:caption>Mafia Party game</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://mafiagame.cc/images/logowebsite.png</image:loc>
-      <image:title>Mafia Game Website Logo</image:title>
+      <image:loc>https://mafiagame.cc/images/web_search_image2.png</image:loc>
+      <image:title>Werewolf game</image:title>
+      <image:caption>Werewolf game</image:caption>
     </image:image>
     <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
