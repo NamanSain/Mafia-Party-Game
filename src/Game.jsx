@@ -222,7 +222,7 @@ function Game() {
                 <p>to Reveal</p>
               </div>
               <div className="flip-card-back">
-                <img src={currentRole.image} alt={currentRole.name} className="role-image" />
+                <img src={currentRole.image} alt={`Mafia Game Online Character - ${currentRole.name} Gameplay Preview`} className="role-image" />
                 <div className="role-name-overlay">{currentRole.name}</div>
               </div>
             </div>
