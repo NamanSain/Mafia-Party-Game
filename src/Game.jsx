@@ -5,7 +5,15 @@ import '../style.css'; // Import the stylesheet here so Vite bundles it
 const FORMAT_MAPPINGS = {
   werewolf: {
     themeName: 'Werewolf',
+    themeImage: '/images/Werewolf.webp',
     villagerName: 'Villager',
+    villagerImages: [
+      '/images/Villager1.webp',
+      '/images/Villager2.webp',
+      '/images/Village3.webp',
+      '/images/Village4.webp',
+      '/images/Villager5.webp'
+    ],
     themeDesc: 'During the Night phase, all Werewolves wake up together, silently agree on a target, and eliminate one player.',
     villagerDesc: 'The standard townspeople. They have no special abilities.',
     roles: [
@@ -18,27 +26,21 @@ const FORMAT_MAPPINGS = {
   },
   mafia: {
     themeName: 'Mafia',
+    themeImage: '/images/Mafia_format_images/Mafia.webp',
     villagerName: 'Citizen',
+    villagerImages: [
+      '/images/Mafia_format_images/Citizen.webp'
+    ],
     themeDesc: 'During the Night phase, all Mafia members wake up together, silently agree on a target, and eliminate one player.',
     villagerDesc: 'Standard townspeople. No active night ability, but can vote and deduce during the day.',
     roles: [
-      { id: 'Seer', name: 'Detective', image: '/images/Seer1.webp', desc: 'Once per Night, the Detective wakes up and points to one player. The Moderator silently confirms whether that player is aligned with the Mafia or the Town.' },
-      { id: 'Witch', name: 'Witch', image: '/images/Witch1.webp', desc: 'The Witch has two single-use potions: a Healing Potion and a Poison Potion. Can save a victim or poison a player.' },
-      { id: 'Hunter', name: 'Sheriff', image: '/images/Hunter1.webp', desc: 'Upon dying, the Sheriff immediately reveals their card and gets to take one other player out of the game with them in a final shot.' },
-      { id: 'LittleGirl', name: 'The Walker', image: '/images/Little_Girl1.webp', desc: 'Allowed to secretly peek during the Night phase to gather information. If caught spying by the Mafia, killed instantly.' },
-      { id: 'Doctor', name: 'Doctor', image: '/images/Doctor.webp', desc: 'Once per Night, chooses one player to protect from being eliminated by the Mafia.' },
+      { id: 'Seer', name: 'Detective', image: '/images/Mafia_format_images/Detective.webp', desc: 'Once per Night, the Detective wakes up and points to one player. The Moderator silently confirms whether that player is aligned with the Mafia or the Town.' },
+      { id: 'Hunter', name: 'Sheriff', image: '/images/Mafia_format_images/Sheriff.webp', desc: 'Upon dying, the Sheriff immediately reveals their card and gets to take one other player out of the game with them in a final shot.' },
+      { id: 'LittleGirl', name: 'The Walker', image: '/images/Mafia_format_images/The_Walker.webp', desc: 'Allowed to secretly peek during the Night phase to gather information. If caught spying by the Mafia, killed instantly.' },
+      { id: 'Doctor', name: 'Doctor', image: '/images/Mafia_format_images/Doctor.webp', desc: 'Once per Night, chooses one player to protect from being eliminated by the Mafia.' },
     ]
   }
 };
-
-const VILLAGER_IMAGES = [
-  '/images/Villager1.webp',
-  '/images/Villager2.webp',
-  '/images/Village3.webp',
-  '/images/Village4.webp',
-  '/images/Villager5.webp'
-];
-const WEREWOLF_IMAGE = '/images/Werewolf.webp';
 
 function Game() {
   const [screen, setScreen] = useState('setup'); // setup, reveal, timer
@@ -83,16 +85,19 @@ function Game() {
     // Generate roles array
     const currentFormatData = FORMAT_MAPPINGS[format];
     let pool = [];
-    for(let i=0; i<numWerewolves; i++) pool.push({ name: currentFormatData.themeName, image: WEREWOLF_IMAGE });
+    for(let i=0; i<numWerewolves; i++) pool.push({ name: currentFormatData.themeName, image: currentFormatData.themeImage });
     selectedRoles.forEach(roleId => {
       const r = currentFormatData.roles.find(x => x.id === roleId);
-      pool.push({ name: r.name, image: r.image });
+      if (r) {
+        pool.push({ name: r.name, image: r.image });
+      }
     });
     
     // Fill rest with Villagers
     const villagersNeeded = numPlayers - pool.length;
     for(let i=0; i<villagersNeeded; i++) {
-      const randomVillagerImg = VILLAGER_IMAGES[Math.floor(Math.random() * VILLAGER_IMAGES.length)];
+      const villagerImgs = currentFormatData.villagerImages;
+      const randomVillagerImg = villagerImgs[Math.floor(Math.random() * villagerImgs.length)];
       pool.push({ name: currentFormatData.villagerName, image: randomVillagerImg });
     }
     
