@@ -2,13 +2,34 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../style.css'; // Import the stylesheet here so Vite bundles it
 
-const ROLES_INFO = [
-  { id: 'Seer', name: 'Seer', image: '/images/Seer1.webp', desc: 'Once per Night, the Seer wakes up and points to one player. The Moderator silently confirms whether that player is a Werewolf or a Villager.' },
-  { id: 'Witch', name: 'Witch', image: '/images/Witch1.webp', desc: 'The Witch has two single-use potions: a Healing Potion and a Poison Potion. Can save a victim or poison a player.' },
-  { id: 'Hunter', name: 'Hunter', image: '/images/Hunter1.webp', desc: 'Upon dying, the Hunter immediately reveals their card and gets to fire a single shot, taking one other player out of the game with them.' },
-  { id: 'LittleGirl', name: 'Little Girl', image: '/images/Little_Girl1.webp', desc: 'Allowed to secretly peek during the Night. If caught by Werewolves, she is killed instantly.' },
-  { id: 'Doctor', name: 'Doctor', image: '/images/Doctor.webp', desc: 'Once per Night, chooses one player to protect from the Werewolves.' },
-];
+const FORMAT_MAPPINGS = {
+  werewolf: {
+    themeName: 'Werewolf',
+    villagerName: 'Villager',
+    themeDesc: 'During the Night phase, all Werewolves wake up together, silently agree on a target, and eliminate one player.',
+    villagerDesc: 'The standard townspeople. They have no special abilities.',
+    roles: [
+      { id: 'Seer', name: 'Seer', image: '/images/Seer1.webp', desc: 'Once per Night, the Seer wakes up and points to one player. The Moderator silently confirms whether that player is a Werewolf or a Villager.' },
+      { id: 'Witch', name: 'Witch', image: '/images/Witch1.webp', desc: 'The Witch has two single-use potions: a Healing Potion and a Poison Potion. Can save a victim or poison a player.' },
+      { id: 'Hunter', name: 'Hunter', image: '/images/Hunter1.webp', desc: 'Upon dying, the Hunter immediately reveals their card and gets to fire a single shot, taking one other player out of the game with them.' },
+      { id: 'LittleGirl', name: 'Little Girl', image: '/images/Little_Girl1.webp', desc: 'Allowed to secretly peek during the Night. If caught by Werewolves, she is killed instantly.' },
+      { id: 'Doctor', name: 'Doctor', image: '/images/Doctor.webp', desc: 'Once per Night, chooses one player to protect from the Werewolves.' },
+    ]
+  },
+  mafia: {
+    themeName: 'Mafia',
+    villagerName: 'Citizen',
+    themeDesc: 'During the Night phase, all Mafia members wake up together, silently agree on a target, and eliminate one player.',
+    villagerDesc: 'Standard townspeople. No active night ability, but can vote and deduce during the day.',
+    roles: [
+      { id: 'Seer', name: 'Detective', image: '/images/Seer1.webp', desc: 'Once per Night, the Detective wakes up and points to one player. The Moderator silently confirms whether that player is aligned with the Mafia or the Town.' },
+      { id: 'Witch', name: 'Witch', image: '/images/Witch1.webp', desc: 'The Witch has two single-use potions: a Healing Potion and a Poison Potion. Can save a victim or poison a player.' },
+      { id: 'Hunter', name: 'Sheriff', image: '/images/Hunter1.webp', desc: 'Upon dying, the Sheriff immediately reveals their card and gets to take one other player out of the game with them in a final shot.' },
+      { id: 'LittleGirl', name: 'The Walker', image: '/images/Little_Girl1.webp', desc: 'Allowed to secretly peek during the Night phase to gather information. If caught spying by the Mafia, killed instantly.' },
+      { id: 'Doctor', name: 'Doctor', image: '/images/Doctor.webp', desc: 'Once per Night, chooses one player to protect from being eliminated by the Mafia.' },
+    ]
+  }
+};
 
 const VILLAGER_IMAGES = [
   '/images/Villager1.webp',
@@ -21,6 +42,7 @@ const WEREWOLF_IMAGE = '/images/Werewolf.webp';
 
 function Game() {
   const [screen, setScreen] = useState('setup'); // setup, reveal, timer
+  const [format, setFormat] = useState('werewolf'); // werewolf, mafia
   
   // Setup State
   const [numPlayers, setNumPlayers] = useState(5);
@@ -59,10 +81,11 @@ function Game() {
 
   const startGame = () => {
     // Generate roles array
+    const currentFormatData = FORMAT_MAPPINGS[format];
     let pool = [];
-    for(let i=0; i<numWerewolves; i++) pool.push({ name: 'Werewolf', image: WEREWOLF_IMAGE });
+    for(let i=0; i<numWerewolves; i++) pool.push({ name: currentFormatData.themeName, image: WEREWOLF_IMAGE });
     selectedRoles.forEach(roleId => {
-      const r = ROLES_INFO.find(x => x.id === roleId);
+      const r = currentFormatData.roles.find(x => x.id === roleId);
       pool.push({ name: r.name, image: r.image });
     });
     
@@ -70,7 +93,7 @@ function Game() {
     const villagersNeeded = numPlayers - pool.length;
     for(let i=0; i<villagersNeeded; i++) {
       const randomVillagerImg = VILLAGER_IMAGES[Math.floor(Math.random() * VILLAGER_IMAGES.length)];
-      pool.push({ name: 'Villager', image: randomVillagerImg });
+      pool.push({ name: currentFormatData.villagerName, image: randomVillagerImg });
     }
     
     // Shuffle
@@ -125,6 +148,11 @@ function Game() {
       <div className="app-container">
         <h1 className="title animate-fade-in">Mafia / Werewolf</h1>
         
+        <div className="format-toggle animate-fade-in">
+          <button className={`tab ${format === 'werewolf' ? 'active' : ''}`} onClick={() => setFormat('werewolf')}>Werewolf Format</button>
+          <button className={`tab ${format === 'mafia' ? 'active' : ''}`} onClick={() => setFormat('mafia')}>Mafia Format</button>
+        </div>
+        
         <div className="setup-screen glass-panel animate-fade-in">
           <div className="control-group">
             <h2>Total Players</h2>
@@ -136,7 +164,7 @@ function Game() {
           </div>
           
           <div className="control-group">
-            <h2>Werewolves</h2>
+            <h2>{format === 'werewolf' ? 'Werewolves' : 'Mafia'}</h2>
             <div className="counter">
               <button className="btn-icon" onClick={() => setNumWerewolves(Math.max(1, numWerewolves - 1))}>-</button>
               <div className="count-display">{numWerewolves}</div>
@@ -151,7 +179,7 @@ function Game() {
             </div>
             
             <div className="roles-grid">
-              {ROLES_INFO.map(role => (
+              {FORMAT_MAPPINGS[format].roles.map(role => (
                 <div 
                   key={role.id} 
                   className={`role-card ${selectedRoles.includes(role.id) ? 'selected' : ''}`}
@@ -178,19 +206,19 @@ function Game() {
             <div className="modal-content glass-panel" onClick={e => e.stopPropagation()}>
               <button className="close-btn" onClick={() => setShowInfo(false)}>×</button>
               <h2 style={{marginBottom: '1.5rem', color: 'var(--primary)'}}>Role Descriptions</h2>
-              {ROLES_INFO.map(r => (
+              {FORMAT_MAPPINGS[format].roles.map(r => (
                 <div key={r.id} className="role-desc">
                   <h3>{r.name}</h3>
                   <p>{r.desc}</p>
                 </div>
               ))}
               <div className="role-desc">
-                <h3>Werewolf</h3>
-                <p>During the Night phase, all Werewolves wake up together, silently agree on a target, and eliminate one player.</p>
+                <h3>{FORMAT_MAPPINGS[format].themeName}</h3>
+                <p>{FORMAT_MAPPINGS[format].themeDesc}</p>
               </div>
               <div className="role-desc">
-                <h3>Villager</h3>
-                <p>The standard townspeople. They have no special abilities.</p>
+                <h3>{FORMAT_MAPPINGS[format].villagerName}</h3>
+                <p>{FORMAT_MAPPINGS[format].villagerDesc}</p>
               </div>
             </div>
           </div>
