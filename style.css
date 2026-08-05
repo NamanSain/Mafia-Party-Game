@@ -400,11 +400,6 @@ button {
   left: 0;
   opacity: 0.85;
 }
-
-.role-image.mafia-image {
-  object-fit: contain;
-}
-
 .role-name-overlay {
   position: absolute;
   bottom: 0;
