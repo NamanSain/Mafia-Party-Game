@@ -113,23 +113,6 @@ button {
   }
 }
 
-.homepage-logo {
-  position: absolute;
-  top: 2rem;
-  left: 2rem;
-  width: 150px;
-  height: auto;
-  z-index: 10;
-}
-
-@media (max-width: 600px) {
-  .homepage-logo {
-    top: 1rem;
-    left: 1rem;
-    width: 100px;
-  }
-}
-
 .title {
   font-size: 3rem;
   font-weight: 800;

@@ -151,7 +151,6 @@ function Game() {
     
     return (
       <div className="app-container bg-homepage">
-        <img src="/images/mafia-logo-homepage.png" alt="Mafia Logo" className="homepage-logo animate-fade-in" />
         <h1 className="title animate-fade-in">Mafia / Werewolf</h1>
         
         <div className="format-toggle animate-fade-in">
