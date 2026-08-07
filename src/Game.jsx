@@ -150,7 +150,7 @@ function Game() {
     const canStart = selectedRoles.length <= maxSpecial;
     
     return (
-      <div className="app-container">
+      <div className="app-container bg-homepage">
         <h1 className="title animate-fade-in">Mafia / Werewolf</h1>
         
         <div className="format-toggle animate-fade-in">
@@ -244,7 +244,7 @@ function Game() {
   if (screen === 'reveal') {
     const currentRole = assignedRoles[currentPlayerIndex];
     return (
-      <div className="app-container">
+      <div className={`app-container ${format === 'werewolf' ? 'bg-werewolf' : 'bg-mafia'}`}>
         <div className="reveal-screen animate-fade-in">
           <h1 className="player-title">Player {currentPlayerIndex + 1}</h1>
           
@@ -276,7 +276,7 @@ function Game() {
   // ----------------------------------------------------
   if (screen === 'timer') {
     return (
-      <div className="app-container">
+      <div className={`app-container ${format === 'werewolf' ? 'bg-werewolf' : 'bg-mafia'}`}>
         <h1 className="title">Morning Discussion</h1>
         <div className="timer-screen animate-fade-in">
           

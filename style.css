@@ -83,6 +83,31 @@ button {
   justify-content: center;
   padding: 2rem;
   position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.bg-homepage {
+  background-image: url('/images/Background/Homepage.png');
+}
+
+.bg-werewolf {
+  background-image: url('/images/Background/Wererwolf_desktop.png');
+}
+
+.bg-mafia {
+  background-image: url('/images/Background/Mafia_desktop.png');
+}
+
+@media (max-width: 600px) {
+  .bg-werewolf {
+    background-image: url('/images/Background/Werewolf_Mobile.png');
+  }
+  .bg-mafia {
+    background-image: url('/images/Background/Mafia_Mobile.png');
+  }
 }
 
 .title {
