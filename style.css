@@ -90,23 +90,23 @@ button {
 }
 
 .bg-homepage {
-  background-image: url('/images/Background/Homepage.png');
+  background-image: url('/images/Background/Homepage.webp');
 }
 
 .bg-werewolf {
-  background-image: url('/images/Background/Wererwolf_desktop.png');
+  background-image: url('/images/Background/Wererwolf_desktop.webp');
 }
 
 .bg-mafia {
-  background-image: url('/images/Background/Mafia_desktop.png');
+  background-image: url('/images/Background/Mafia_desktop.webp');
 }
 
 @media (max-width: 600px) {
   .bg-werewolf {
-    background-image: url('/images/Background/Werewolf_Mobile.png');
+    background-image: url('/images/Background/Werewolf_Mobile.webp');
   }
   .bg-mafia {
-    background-image: url('/images/Background/Mafia_Mobile.png');
+    background-image: url('/images/Background/Mafia_Mobile.webp');
   }
 }
 
