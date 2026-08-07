@@ -102,11 +102,31 @@ button {
 }
 
 @media (max-width: 600px) {
+  .bg-homepage {
+    background-image: url('/images/Background/Mobile_Homepage.webp');
+  }
   .bg-werewolf {
     background-image: url('/images/Background/Werewolf_Mobile.webp');
   }
   .bg-mafia {
     background-image: url('/images/Background/Mafia_Mobile.webp');
+  }
+}
+
+.homepage-logo {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 150px;
+  height: auto;
+  z-index: 10;
+}
+
+@media (max-width: 600px) {
+  .homepage-logo {
+    top: 1rem;
+    left: 1rem;
+    width: 100px;
   }
 }
 
